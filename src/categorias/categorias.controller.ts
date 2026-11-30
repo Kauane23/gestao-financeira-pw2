@@ -13,7 +13,7 @@ import { CreateCategoriaDto } from './dto/create-categoria.dto';
 
 @Controller('categorias')
 export class CategoriasController {
-  constructor(private readonly categoriasService: CategoriasService) {}
+  constructor(private readonly categoriasService: CategoriasService) { }
 
   @Get()
   @Render('categoria/index')

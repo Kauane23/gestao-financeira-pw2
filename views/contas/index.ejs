@@ -1,10 +1,12 @@
-<h1 class="mt-5">Consulta de Contas</h1>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h4 mb-0">Contas</h2>
+    <a href="/contas/novo" class="btn btn-primary">Nova conta</a>
+</div>
 
-<a href="/contas/novo" class="btn btn-primary mt-3">
-    Nova Conta
-</a>
-
-<table class="table mt-3">
+<% if (listaContas.length === 0) { %>
+  <div class="alert alert-info">Nenhuma Conta cadastrada ainda.</div>
+<% } else { %>
+<table class="table table-striped align-middle">            
     <thead>
         <tr>
             <th>#</th>
@@ -13,7 +15,7 @@
             <th>Tipo</th>
             <th>Saldo atual</th>
             <th>Usuário</th>
-            <th class="text-right">Ações</th>
+            <th class="text-end">Ações</th>
         </tr>
     </thead>
 
@@ -40,11 +42,11 @@
                     <%= conta.id_usuario_fk %>
                 </td>
                 <td>
-                    <a href="/contas/<%= conta.id %>/atualizacao" class="btn btn-sm btn-secondary">
+                    <a href="/contas/<%= conta.id %>/atualizacao" class="btn btn-sm btn-warning">
                         Atualizar
                     </a>
 
-                    <a href="/contas/<%= conta.id %>/exclusao" class="btn btn-sm btn-danger">
+                    <a href="/contas/<%= conta.id %>/exclusao" class="btn btn-sm btn-outline-danger">
                         Excluir
                     </a>
                 </td>
@@ -52,3 +54,4 @@
             <% }) %>
     </tbody>
 </table>
+<% } %>

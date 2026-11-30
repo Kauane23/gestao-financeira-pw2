@@ -1,30 +1,42 @@
-<h3 class="mt-5">Exclusão de Movimentação</h3>
+<h2 class="h4 mb-3">Exclusão de Movimentação</h2>
 
-<div class="alert alert-warning mt-3">
-    Deseja realmente excluir a movimentação abaixo?
+<div class="alert alert-warning">
+    Deseja realmente excluir está movimentação?
     Esta ação não pode ser desfeita.
 </div>
 
-<dl class="row">
-    <dt class="col-sm-3">Valor</dt>
-    <dd class="col-sm-9"><%= movimentacao.valor %></dd>
+<table class="table table-striped aling-middle">
+    <tbody>
+        <tr>
+            <th>Valor</th>
+            <td><%= movimentacao.valor %></td>
+        </tr>
 
-    <dt class="col-sm-3">Data</dt>
-    <dd class="col-sm-9"><%= movimentacao.data_movimentacao %></dd>
+        <tr>
+            <th>Data</th>
+            <td><%= movimentacao.data_movimentacao %></td>
+        </tr>
 
-    <dt class="col-sm-3">Descrição</dt>
-    <dd class="col-sm-9"><%= movimentacao.descricao %></dd>
+        <tr>
+            <th>Descrição</th>
+            <td><%= movimentacao.descricao %></td>
+        </tr>
 
-    <dt class="col-sm-3">Conta</dt>
-    <dd class="col-sm-9"><%= movimentacao.id_conta_fk %></dd>
+        <tr>
+            <th>Conta</th>
+            <td><%= movimentacao.id_conta_fk %></td>
+        </tr>
 
-    <dt class="col-sm-3">Categoria</dt>
-    <dd class="col-sm-9"><%= movimentacao.id_categoria_fk %></dd>
-</dl>
+        <tr>
+            <th>Categoria</th>
+            <td><%= movimentacao.id_categoria_fk %></td>
+        </tr>
+    </tbody>
+</table>
 
 <form action="/movimentacoes/<%= movimentacao.id %>/exclusao" method="post">
-    <button type="submit" class="btn btn-danger">
-        Confirmar exclusão
+    <button type="submit" class="btn btn-danger me-2">
+        Confirmar Exclusão
     </button>
 
     <a href="/movimentacoes" class="btn btn-secondary">

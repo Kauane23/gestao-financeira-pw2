@@ -1,6 +1,12 @@
-<h1 class="mt-5">Consulta de Usuários</h1>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h4 mb-0">Usuários</h2>
+    <a href="/usuarios/novo" class="btn btn-primary">Novo Usuário</a>
+</div>
 
-<table class="table mt-3">
+<% if (listaUsuarios.length === 0) { %>
+  <div class="alert alert-info">Nenhum usuário cadastrado ainda.</div>
+<% } else { %>
+<table class="table table-striped align-middle">
     <thead>
         <tr>
             <th>#</th>
@@ -11,6 +17,7 @@
             <th class="text-right">Ações</th>
         </tr>
     </thead>
+
     <tbody>
         <% listaUsuarios.forEach(function(usuario, index) { %>
             <tr>
@@ -32,10 +39,12 @@
                     <%= usuario.telefone %>
                 </td>
                 <td>
-                    <a href="/usuarios/<%= usuario.id %>/atualizacao" class="btn btn-sm btn-secondary">Atualizar</a>
-                    <a href="/usuarios/<%= usuario.id %>/exclusao" class="btn btn-sm btn-danger">Excluir</a>
+                    <a href="/usuarios/<%= usuario.id %>/atualizacao" class="btn btn-sm btn-warning">Atualizar</a>
+
+                    <a href="/usuarios/<%= usuario.id %>/exclusao" class="btn btn-sm btn-outline-danger">Excluir</a>
                 </td>
             </tr>
             <% }) %>
     </tbody>
 </table>
+<% } %>

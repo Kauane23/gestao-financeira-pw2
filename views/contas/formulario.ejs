@@ -1,15 +1,9 @@
 <% const erros = validationErrors(locals.errors); %>
 <% const conta = locals.conta || {}; %>
 
-<h3 class="mt-5">
-    <% if (conta?.id) { %>
-        Atualização da Conta
-    <% } else { %>
-        Nova Conta
-    <% } %>
-
-    - <%= conta?.nome || '' %>
-</h3>
+<h2 class="h4 mb-3">
+    <%= conta.id ? 'Editar conta' : 'Nova conta' %>
+</h2>
 
 <form action="<%= conta?.id ? `/contas/${conta.id}/atualizacao` : '/contas/novo' %>" method="post"> 
     <% if (erros.all.length) { %>
@@ -23,7 +17,7 @@
         </div>
     <% } %>
 
-    <div class="form-group mb-3">
+    <div class="mb-3">
         <label for="nome" class="form-label">Nome</label>
         <input
             type="text"
@@ -132,13 +126,11 @@
         <% } %>
     </div>
 
-    <div class="form-group mb-3">
-        <button type="submit" class="btn btn-primary mr-2">
-            Salvar Conta
-        </button>
+    <button type="submit" class="btn btn-primary me-2">
+        Salvar
+    </button>
 
-        <a href="/contas" class="btn btn-warning">
-            Cancelar
-        </a>
-    </div>
+    <a href="/contas" class="btn btn-secondary">
+        Cancelar
+    </a>
 </form>

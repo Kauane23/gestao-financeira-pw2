@@ -1,8 +1,11 @@
-<h3 class="mt-5">Exclusão de Usuário</h3>
+<h2 class="h4 mb-3">Exclusão de Usuário</h2>
 
-<p>Deseja realmente excluir este usuário?</p>
+<div class="alert alert-warning">
+    Deseja realmente excluir o usuário
+    <strong><%= usuario.nome_completo %></strong>?
+</div>
 
-<table class="table mt-3">
+<table class="table table-striped align-middle">
     <tbody>
         <tr>
             <th>ID</th>
@@ -33,11 +36,11 @@
 
 <form action="/usuarios/<%= usuario.id %>/exclusao" method="post">
 
-    <button type="submit" class="btn btn-danger">
+    <button type="submit" class="btn btn-danger me-2">
         Confirmar Exclusão
     </button>
 
-    <a href="/usuarios" class="btn btn-warning">
+    <a href="/usuarios" class="btn btn-secondary">
         Cancelar
     </a>
 
