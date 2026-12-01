@@ -15,7 +15,7 @@ export class Conta extends BaseEntity {
   @Column({ type: 'varchar', length: 100 })
   tipo!: string;
 
-  @Column({ type: 'float' })
+  @Column({ type: 'float', default: 0 })
   saldo_atual!: number;
 
   @Column({ type: 'int' })

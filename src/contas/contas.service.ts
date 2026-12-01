@@ -3,6 +3,7 @@ import { Conta } from './entities/conta.entity';
 import { Usuario } from '../usuarios/entities/usuario.entity';
 import { CreateContaDto } from './dto/create-conta.dto';
 import { UpdateContaDto } from './dto/update-conta.dto';
+import { Movimentacoes } from '../movimentacoes/movimentacoes.entity';
 
 @Injectable()
 export class ContasService {
@@ -14,10 +15,24 @@ export class ContasService {
   }
 
   // relations: traz junto o usuário dono de cada conta (para mostrar o nome na lista)
-  findAll(): Promise<Conta[]> {
-    return Conta.find({ relations: { usuario: true } });
-  }
+  async findAll() {
+    const contas = await Conta.find({ relations: { usuario: true } });
+    const movimentacoes = await Movimentacoes.find();
 
+    return contas.map((conta) => {
+      let saldo = 0; // o saldo vem só das movimentações
+
+      for (const m of movimentacoes) {
+        if (Number(m.id_conta_fk) !== conta.id) continue;
+        saldo += m.tipo === 'receita' ? Number(m.valor) : -Number(m.valor);
+      }
+
+      // arredonda para evitar 1899.9999999
+      return Object.assign(conta, {
+        saldo_calculado: Math.round(saldo * 100) / 100,
+      });
+    });
+  }
   findOne(id: number): Promise<Conta | null> {
     return Conta.findOne({ where: { id } });
   }

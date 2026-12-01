@@ -81,29 +81,7 @@
         <% } %>
     </div>
 
-    <div class="form-group mb-3">
-        <label for="saldo_atual" class="form-label">Saldo atual</label>
-        <input
-            type="number"
-            class="form-control"
-            id="saldo_atual"
-            name="saldo_atual"
-            value="<%= conta?.saldo_atual ?? '' %>"
-            placeholder="Informe o saldo atual"
-            step="0.01"
-            required
-        >
-
-        <% if (erros.has('saldo_atual')) { %>
-            <div class="invalid-feedback d-block">
-                <% erros.get('saldo_atual').forEach(mensagem => { %>
-                    <small><%= mensagem %></small><br>
-                <% }) %>
-            </div>
-        <% } %>
-    </div>
-
-       <div class="form-group mb-3">
+         <div class="form-group mb-3">
         <label for="id_usuario_fk" class="form-label">Usuário</label>
         <select class="form-select" id="id_usuario_fk" name="id_usuario_fk" required>
             <option value="">Selecione um usuário...</option>

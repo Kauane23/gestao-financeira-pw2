@@ -28,7 +28,7 @@
                 <td>
                     <%= conta.nome || '' %>
                         <br>
-                        <b><small>Id: <%= conta.id %></small></b>
+                        
                 </td>
                 <td>
                     <%= conta.nome_instituicao || '' %>
@@ -36,10 +36,10 @@
                 <td>
                     <%= conta.tipo %>
                 </td>
-                <td>R$ <%= Number(conta.saldo_atual).toFixed(2).replace('.', ',' ) %>
+                <td><%= moneyFormat(conta.saldo_calculado) %></td>
                 </td>
                 <td>
-                    <%= conta.id_usuario_fk %>
+                    <%= conta.usuario ? conta.usuario.nome_completo : '-' %>
                 </td>
                 <td>
                     <a href="/contas/<%= conta.id %>/atualizacao" class="btn btn-sm btn-warning">

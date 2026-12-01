@@ -29,4 +29,7 @@ export class Movimentacoes extends BaseEntity {
   @ManyToOne(() => Categoria, { nullable: false })
   @JoinColumn({ name: 'id_categoria_fk' })
   categoria!: Categoria;
+  
+  @Column({ type: 'varchar', length: 10, default: 'despesa' })
+  tipo!: string;
 }

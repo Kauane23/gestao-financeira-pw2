@@ -14,11 +14,6 @@ export class CreateContaDto {
     @MaxLength(100)
     tipo!: string;
 
-    @IsNotEmpty({ message: 'O saldo atual é obrigatório' })
-    @Type(() => Number)
-    @IsNumber({}, { message: 'Informe um saldo válido' })
-    saldo_atual!: number;
-
     @IsNotEmpty({ message: 'O usuário é obrigatório' })
     @Type(() => Number)
     @IsInt({ message: 'Informe um usuário válido' })
