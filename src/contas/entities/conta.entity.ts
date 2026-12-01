@@ -1,8 +1,8 @@
-import { BaseEntity, Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import {BaseEntity,Column,Entity,JoinColumn,ManyToOne,PrimaryGeneratedColumn,} from 'typeorm';
+import { Usuario } from '../../usuarios/entities/usuario.entity';
 
 @Entity('conta')
 export class Conta extends BaseEntity {
-
   @PrimaryGeneratedColumn({ name: 'id_conta' })
   id!: number;
 
@@ -20,4 +20,8 @@ export class Conta extends BaseEntity {
 
   @Column({ type: 'int' })
   id_usuario_fk!: number;
+
+  @ManyToOne(() => Usuario, { nullable: false })
+  @JoinColumn({ name: 'id_usuario_fk' })
+  usuario!: Usuario;
 }

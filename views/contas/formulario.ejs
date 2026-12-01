@@ -103,19 +103,16 @@
         <% } %>
     </div>
 
-    <div class="form-group mb-3">
-        <label for="id_usuario_fk" class="form-label">ID do Usuário</label>
-        <input
-            type="number"
-            class="form-control"
-            id="id_usuario_fk"
-            name="id_usuario_fk"
-            value="<%= conta?.id_usuario_fk ?? '' %>"
-            placeholder="Informe o ID do usuário"
-            min="1"
-            step="1"
-            required
-        >
+       <div class="form-group mb-3">
+        <label for="id_usuario_fk" class="form-label">Usuário</label>
+        <select class="form-select" id="id_usuario_fk" name="id_usuario_fk" required>
+            <option value="">Selecione um usuário...</option>
+            <% (locals.usuarios || []).forEach(usuario => { %>
+                <option value="<%= usuario.id %>" <%= Number(conta?.id_usuario_fk) === usuario.id ? 'selected' : '' %>>
+                    <%= usuario.id %> - <%= usuario.nome_completo %>
+                </option>
+            <% }) %>
+        </select>
 
         <% if (erros.has('id_usuario_fk')) { %>
             <div class="invalid-feedback d-block">
