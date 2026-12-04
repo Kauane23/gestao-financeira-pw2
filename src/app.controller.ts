@@ -30,6 +30,19 @@ export class AppController {
       .filter((m) => m.tipo === 'despesa')
       .reduce((soma, m) => soma + Number(m.valor), 0);
 
-    return { titulo: 'Home', totalReceitas, totalDespesas, mes: mesEscolhido };
+    
+    const saldoTotal = movimentacoes.reduce(
+      (soma, m) =>
+        soma + (m.tipo === 'receita' ? Number(m.valor) : -Number(m.valor)),
+      0,
+    );
+
+    return {
+      titulo: 'Home',
+      totalReceitas,
+      totalDespesas,
+      saldoTotal,
+      mes: mesEscolhido,
+    };
   }
 }
